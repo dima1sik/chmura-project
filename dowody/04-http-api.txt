@@ -1,0 +1,63 @@
+Lab 04 HTTP API — 2026-12-01T15:23:31.713488+00:00
+Caller: arn:aws:sts::XXXXXXXXXXXX:assumed-role/AccountFullAccessRole/b4781418-a051-70ac-3713-ae830b09d215
+Authentication: AWS IAM / SigV4
+
+POST https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests
+{"requestId": "83a19ea9-2546-4ce7-a3a1-76bb3c30355e", "scenario": "normal", "payload": {"sku": "SKU-A", "quantity": 2}}
+HTTP 201
+Content-Type: application/json; charset=utf-8
+{"requestId": "83a19ea9-2546-4ce7-a3a1-76bb3c30355e", "scenario": "normal", "payload": {"sku": "SKU-A", "quantity": 2}, "status": "DRAFT", "apiVersion": "1.0", "statusUrl": "/requests/83a19ea9-2546-4ce7-a3a1-76bb3c30355e"}
+
+GET https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests/83a19ea9-2546-4ce7-a3a1-76bb3c30355e
+HTTP 200
+Content-Type: application/json; charset=utf-8
+{"scenario": "normal", "payload": {"quantity": 2, "sku": "SKU-A"}, "apiVersion": "1.0", "status": "DRAFT", "requestId": "83a19ea9-2546-4ce7-a3a1-76bb3c30355e"}
+
+POST https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests
+{"requestId": "83a19ea9-2546-4ce7-a3a1-76bb3c30355e", "scenario": "normal", "payload": {"quantity": 2, "sku": "SKU-A"}}
+HTTP 200
+Content-Type: application/json; charset=utf-8
+{"scenario": "normal", "payload": {"quantity": 2, "sku": "SKU-A"}, "apiVersion": "1.0", "status": "DRAFT", "requestId": "83a19ea9-2546-4ce7-a3a1-76bb3c30355e", "statusUrl": "/requests/83a19ea9-2546-4ce7-a3a1-76bb3c30355e"}
+
+POST https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests
+{"requestId": "83a19ea9-2546-4ce7-a3a1-76bb3c30355e", "scenario": "normal", "payload": {"sku": "SKU-A", "quantity": 3}}
+HTTP 409
+Content-Type: application/json; charset=utf-8
+{"error": "To ID ma juz inne dane."}
+
+GET https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests/83a19ea9-2546-4ce7-a3a1-76bb3c30355e
+HTTP 200
+Content-Type: application/json; charset=utf-8
+{"scenario": "normal", "payload": {"quantity": 2, "sku": "SKU-A"}, "apiVersion": "1.0", "status": "DRAFT", "requestId": "83a19ea9-2546-4ce7-a3a1-76bb3c30355e"}
+
+POST https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests
+{"requestId": "d766140e-4937-4d5a-b469-148274d09bd8", "scenario": "normal", "payload": {"sku": "SKU-A", "quantity": 0}}
+HTTP 400
+Content-Type: application/json; charset=utf-8
+{"error": "Niepoprawne dane. Podaj JSON z UUID requestId, scenario i payload (sku, quantity)."}
+
+GET https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests/d766140e-4937-4d5a-b469-148274d09bd8
+HTTP 404
+Content-Type: application/json; charset=utf-8
+{"error": "Nie znaleziono zlecenia."}
+
+POST https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests
+{
+HTTP 400
+Content-Type: application/json; charset=utf-8
+{"error": "Niepoprawne dane. Podaj JSON z UUID requestId, scenario i payload (sku, quantity)."}
+
+GET https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com/requests/e08e1dd4-979b-4c80-95ce-cdef6ee6f3c2
+HTTP 404
+Content-Type: application/json; charset=utf-8
+{"error": "Nie znaleziono zlecenia."}
+
+Concurrent POST, same ID: f8c9d69a-c91e-407b-849f-920b58d0f14e
+HTTP 200
+Content-Type: application/json; charset=utf-8
+{"payload": {"quantity": 2, "sku": "SKU-A"}, "scenario": "normal", "apiVersion": "1.0", "status": "DRAFT", "requestId": "f8c9d69a-c91e-407b-849f-920b58d0f14e", "statusUrl": "/requests/f8c9d69a-c91e-407b-849f-920b58d0f14e"}
+HTTP 201
+Content-Type: application/json; charset=utf-8
+{"requestId": "f8c9d69a-c91e-407b-849f-920b58d0f14e", "scenario": "normal", "payload": {"sku": "SKU-A", "quantity": 2}, "status": "DRAFT", "apiVersion": "1.0", "statusUrl": "/requests/f8c9d69a-c91e-407b-849f-920b58d0f14e"}
+
+PASS: creation, read, repeat, conflict, validation, 404 and concurrent creation.

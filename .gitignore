@@ -2,3 +2,7 @@
 .aws/
 *credentials*
 *.pem
+
+__pycache__/
+.lab04-template.json
+*.zip

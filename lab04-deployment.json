@@ -1,0 +1,8 @@
+{
+  "TableName": "dmytro-nesvitailo-requests",
+  "FunctionName": "dmytro-nesvitailo-api",
+  "ApiUrl": "https://ca4s1gstui.execute-api.eu-north-1.amazonaws.com",
+  "Region": "eu-north-1",
+  "StackName": "dmytro-nesvitailo-lab04",
+  "LogGroup": "/aws/lambda/dmytro-nesvitailo-api"
+}
